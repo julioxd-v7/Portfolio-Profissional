@@ -1,16 +1,35 @@
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
+const drawer = document.getElementById('drawer');
 
 menu.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menu.setAttribute('aria-expanded', open);
+  drawer.showModal();
+  menu.setAttribute('aria-expanded', 'true');
+});
+
+drawer.querySelector('.dismiss').onclick = () => drawer.close();
+
+drawer.addEventListener('click', (event) => {
+  if (event.target === drawer) {
+    const bounds = drawer.getBoundingClientRect();
+    if (
+      event.clientX < bounds.left ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom ||
+      event.clientX > bounds.right
+    ) {
+      drawer.close();
+    }
+  }
+});
+
+drawer.addEventListener('close', () => {
+  menu.setAttribute('aria-expanded', 'false');
+  menu.focus({ preventScroll: true });
 });
 
 nav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
-  });
+  link.addEventListener('click', () => drawer.close());
 });
 
 document.querySelectorAll('.filter').forEach((button) => {
