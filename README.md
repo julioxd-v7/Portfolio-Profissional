@@ -52,6 +52,7 @@ Acesse `http://localhost:8000`.
 | 1.2.0 | Logo oficial, fontes Sora e Inter, parallax, glassmorphism e divisores em estilo de código. |
 | 2.0.0 | Menu lateral, certificados, melhorias de responsividade, matrizes e moldura geométrica. |
 | 2.0.1 | Código formatado e documentação atualizada, incluindo o histórico de versões. |
+| 2.0.2 | Favicon com a identidade visual JU. |
 
 ## Autor
 
