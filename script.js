@@ -1,100 +1,45 @@
-const menu = document.querySelector('.menu');
-const nav = document.querySelector('nav');
-const drawer = document.getElementById('drawer');
+const menu=document.querySelector('.menu'),nav=document.getElementById('nav');const drawer=document.getElementById('drawer');
+menu.addEventListener('click',()=>{drawer.showModal();menu.setAttribute('aria-expanded','true')});
+drawer.querySelector('.dismiss').onclick=()=>drawer.close();
+drawer.addEventListener('click',event=>{if(event.target===drawer){const b=drawer.getBoundingClientRect();if(event.clientX<b.left||event.clientY<b.top||event.clientY>b.bottom||event.clientX>b.right)drawer.close()}});
+drawer.addEventListener('close',()=>{menu.setAttribute('aria-expanded','false');menu.focus({preventScroll:true})});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>drawer.close()));
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.project').forEach(p=>p.hidden=b.dataset.filter!=='all'&&p.dataset.cat!==b.dataset.filter)}));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}})},{rootMargin:'-20% 0px -60% 0px'});document.querySelectorAll('main section[id]').forEach(s=>observer.observe(s));
 
-menu.addEventListener('click', () => {
-  drawer.showModal();
-  menu.setAttribute('aria-expanded', 'true');
-});
-
-drawer.querySelector('.dismiss').onclick = () => drawer.close();
-
-drawer.addEventListener('click', (event) => {
-  if (event.target === drawer) {
-    const bounds = drawer.getBoundingClientRect();
-    if (
-      event.clientX < bounds.left ||
-      event.clientY < bounds.top ||
-      event.clientY > bounds.bottom ||
-      event.clientX > bounds.right
-    ) {
-      drawer.close();
-    }
-  }
-});
-
-drawer.addEventListener('close', () => {
-  menu.setAttribute('aria-expanded', 'false');
-  menu.focus({ preventScroll: true });
-});
-
-nav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => drawer.close());
-});
-
-document.querySelectorAll('.filter').forEach((button) => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach((filter) => {
-      filter.classList.toggle('on', filter === button);
-      filter.setAttribute('aria-pressed', filter === button);
-    });
-
-    document.querySelectorAll('.project').forEach((project) => {
-      project.hidden =
-        button.dataset.filter !== 'all' &&
-        project.dataset.cat !== button.dataset.filter;
-    });
-  });
-});
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      nav.querySelectorAll('a').forEach((link) => {
-        link.classList.toggle('active', link.hash === '#' + entry.target.id);
-      });
-    }
-  });
-}, {
-  rootMargin: '-20% 0px -60% 0px'
-});
-
-document.querySelectorAll('main section[id]').forEach((section) => {
-  observer.observe(section);
-});
-
-const heroParallax = document.querySelector('.hero');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let parallaxFrame = 0;
-
-function renderParallax() {
-  parallaxFrame = 0;
-
+const heroParallax=document.querySelector('.hero');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const parallaxSections = [...document.querySelectorAll('section.block, footer.footer')];
+let parallaxFrame=0;
+function renderParallax(){
+  parallaxFrame=0;
   if (reducedMotion.matches) {
-    ['--parallax-bg', '--parallax-logo', '--parallax-inner'].forEach((key) => {
-      heroParallax.style.removeProperty(key);
+    ['--parallax-bg','--parallax-logo','--parallax-inner'].forEach(key => heroParallax.style.removeProperty(key));
+    parallaxSections.forEach(section => {
+      ['--section-bg','--section-title','--section-content'].forEach(key => section.style.removeProperty(key));
     });
     return;
   }
-
-  const bounds = heroParallax.getBoundingClientRect();
-  const distance = Math.max(0, Math.min(500, -bounds.top + 80));
-  const factor = innerWidth < 850 ? 0.45 : 1;
-
-  heroParallax.style.setProperty('--parallax-bg', distance * 0.12 * factor + 'px');
-  heroParallax.style.setProperty('--parallax-logo', distance * 0.07 * factor + 'px');
-  heroParallax.style.setProperty('--parallax-inner', -distance * 0.025 * factor + 'px');
+  const bounds=heroParallax.getBoundingClientRect();
+  const distance=Math.max(0,Math.min(500,-bounds.top+80));
+  const factor=innerWidth<850?.45:1;
+  heroParallax.style.setProperty('--parallax-bg',distance*.12*factor+'px');
+  heroParallax.style.setProperty('--parallax-logo',distance*.07*factor+'px');
+  heroParallax.style.setProperty('--parallax-inner',-distance*.025*factor+'px');
+  const viewport = innerHeight;
+  const layers = parallaxSections.map(section => {
+    const rect = section.getBoundingClientRect();
+    return { section, offset: Math.max(-1, Math.min(1, (viewport / 2 - rect.top - rect.height / 2) / (viewport / 2 + rect.height / 2))) };
+  });
+  layers.forEach(({ section, offset }) => {
+    section.style.setProperty('--section-bg', (offset * 32 * factor).toFixed(2) + 'px');
+    section.style.setProperty('--section-title', (offset * 10 * factor).toFixed(2) + 'px');
+    section.style.setProperty('--section-content', (offset * -6 * factor).toFixed(2) + 'px');
+  });
 }
-
-function scheduleParallax() {
-  if (!parallaxFrame) {
-    parallaxFrame = requestAnimationFrame(renderParallax);
-  }
-}
-
-addEventListener('scroll', scheduleParallax, { passive: true });
-addEventListener('resize', scheduleParallax, { passive: true });
-reducedMotion.addEventListener('change', scheduleParallax);
+function scheduleParallax(){if(!parallaxFrame)parallaxFrame=requestAnimationFrame(renderParallax)}
+addEventListener('scroll',scheduleParallax,{passive:true});
+addEventListener('resize',scheduleParallax,{passive:true});
+reducedMotion.addEventListener('change',scheduleParallax);
 scheduleParallax();
 
 // Os cards compactos abrem os detalhes completos dos projetos.
@@ -130,3 +75,35 @@ document.querySelectorAll('.projects .project').forEach((project) => {
 
 projectDetail.querySelector('.detail-close').addEventListener('click', () => projectDetail.close());
 projectDetail.addEventListener('close', () => lastProjectButton?.focus());
+
+// Mantém a navegação inferior sincronizada com a rolagem.
+const mobileLinks = [...document.querySelectorAll('.mobile-nav a')];
+const mobileSections = mobileLinks.map(link => document.querySelector(link.hash));
+let navFrame = 0;
+function updateMobileNav() {
+  navFrame = 0;
+  const threshold = Math.max(110, innerHeight * .28);
+  let active = 0;
+  mobileSections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= threshold) active = index;
+  });
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 8) active = mobileSections.length - 1;
+  mobileLinks.forEach((link, index) => {
+    if (index === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function scheduleMobileNav() {
+  if (!navFrame) navFrame = requestAnimationFrame(updateMobileNav);
+}
+addEventListener('scroll', scheduleMobileNav, { passive: true });
+addEventListener('resize', scheduleMobileNav, { passive: true });
+scheduleMobileNav();
+
+const marquee = document.querySelector('.marquee');
+const marqueeWindow = marquee.querySelector('.marquee-window');
+function sizeMarquee() {
+  marquee.style.setProperty('--marquee-width', marqueeWindow.clientWidth + 'px');
+}
+sizeMarquee();
+addEventListener('resize', sizeMarquee, { passive: true });

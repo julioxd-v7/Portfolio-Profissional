@@ -1,5 +1,7 @@
 # Portfólio Profissional — Júlio Uchôa
 
+**Versão 2.2.0**
+
 Portfólio pessoal de desenvolvimento de software, com apresentação profissional, experiência, projetos, competências e formação acadêmica.
 
 ## Tecnologias
@@ -12,7 +14,9 @@ Portfólio pessoal de desenvolvimento de software, com apresentação profission
 ## Funcionalidades
 
 - Layout responsivo para desktop e mobile.
-- Menu lateral com navegação por seções.
+- Painel de perfil e navegação inferior mobile com glassmorphism.
+- Marquee automático com logos SVG locais.
+- Ícone MangueX com fundo transparente.
 - Filtros de projetos por categoria.
 - Efeito parallax e transições de interação.
 - Identidade visual preta, branca e laranja.
@@ -58,8 +62,17 @@ Acesse `http://localhost:8000`.
 | 2.0.3 | Favicon dedicado com monograma ampliado e formato ICO. |
 | 2.0.4 | Lista de certificados da Alura com rolagem interna e altura limitada. |
 | 2.0.5 | Botões principais e de contato modernizados, com rolagem personalizada. |
-
 | 2.0.6 | Cards quadrados, detalhes dos projetos, filtros alinhados e marca com faíscas discretas. |
+| 2.0.7 | Neon discreto, botões arredondados, ícones sociais, marcação do rodapé e link MangueX. |
+| 2.0.8 | Rodapé personalizado e ícone MangueX. |
+| 2.0.9 | Parallax global e correção do favicon. |
+| 2.0.10 | Navegação inferior e marquee automático. |
+| 2.0.11 | Correção do posicionamento da barra mobile. |
+| 2.2.0 | Perfil, glassmorphism, logos SVG, marquee sem botão e transparência do caranguejo. |
+
+## Recursos
+
+Os ícones de tecnologias estão em `tech/`, com licença Devicon incluída. Contatos pessoais diretos foram omitidos nesta distribuição.
 
 ## Autor
 
