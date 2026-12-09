@@ -56,7 +56,12 @@ Acesse `http://localhost:8000`.
 | 2.0.1 | Código formatado e documentação atualizada, incluindo o histórico de versões. |
 | 2.0.2 | Favicon com a identidade visual JU. |
 | 2.0.3 | Favicon dedicado com monograma ampliado e formato ICO. |
+| 2.0.4 | Lista de certificados da Alura com rolagem interna e altura limitada. |
+| 2.0.5 | Botões principais e de contato modernizados, com rolagem personalizada. |
+
+| 2.0.6 | Cards quadrados, detalhes dos projetos, filtros alinhados e marca com faíscas discretas. |
 
 ## Autor
 
 Júlio Uchôa — Desenvolvimento de software.
+

@@ -96,3 +96,37 @@ addEventListener('scroll', scheduleParallax, { passive: true });
 addEventListener('resize', scheduleParallax, { passive: true });
 reducedMotion.addEventListener('change', scheduleParallax);
 scheduleParallax();
+
+// Os cards compactos abrem os detalhes completos dos projetos.
+const projectDetail = document.getElementById('project-detail');
+const projectDetailContent = projectDetail.querySelector('.detail-content');
+let lastProjectButton;
+
+document.querySelectorAll('.projects .project').forEach((project) => {
+  const tags = Array.from(project.children).find((element) =>
+    element.querySelector('.tag')
+  );
+  if (tags) tags.classList.add('project-tags');
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'project-details-button';
+  button.textContent = 'Ver detalhes';
+  button.setAttribute('aria-label', 'Ver detalhes de ' + project.querySelector('h3').textContent);
+  button.addEventListener('click', () => {
+    lastProjectButton = button;
+    projectDetailContent.replaceChildren();
+    for (const element of project.children) {
+      if (element !== button && !element.classList.contains('preview')) {
+        const copy = element.cloneNode(true);
+        copy.removeAttribute('hidden');
+        projectDetailContent.append(copy);
+      }
+    }
+    projectDetail.showModal();
+  });
+  project.append(button);
+});
+
+projectDetail.querySelector('.detail-close').addEventListener('click', () => projectDetail.close());
+projectDetail.addEventListener('close', () => lastProjectButton?.focus());
