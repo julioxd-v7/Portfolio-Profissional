@@ -2408,3 +2408,45 @@ footer.footer > *  {
   filter: url(#crab-cutout) drop-shadow(0 0 4px #ffffff55);
 }
 
+
+/* Tecnologia: símbolo e nome na mesma linha, sem caixas. */
+.strip.marquee { padding: 19px 0; }
+.marquee-group {
+  gap: 30px;
+  padding-right: 30px;
+  justify-content: space-around;
+}
+.marquee-group .tech-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  background: none;
+  border: 0;
+  white-space: nowrap;
+}
+.marquee-group span::before { content: none; }
+.tech-item .tech-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.tech-label {
+  font: 12px/1.4 Consolas, monospace;
+  color: #bcbcbc;
+  letter-spacing: .035em;
+}
+@media (max-width: 540px) {
+  .marquee-group { gap: 24px; padding-right: 24px; }
+  .tech-item .tech-logo { width: 18px; height: 18px; }
+  .tech-label { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-group { gap: 12px 20px; padding-right: 0; justify-content: flex-start; }
+}
+
+/* Foto e redes do painel de perfil. */
+.drawer-profile img { object-fit: cover; object-position: center; border-radius: 50%; flex: 0 0 56px; }
+#drawer .profiles { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px 15px; }
+#drawer .profiles a { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+#drawer .profiles .social-icon { width: 16px; height: 16px; margin: 0; flex: 0 0 16px; }

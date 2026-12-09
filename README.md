@@ -1,6 +1,6 @@
 # Portfólio Profissional — Júlio Uchôa
 
-**Versão 2.2.0**
+**Versão 2.2.3**
 
 Portfólio pessoal de desenvolvimento de software, com apresentação profissional, experiência, projetos, competências e formação acadêmica.
 
@@ -32,6 +32,8 @@ Portfólio pessoal de desenvolvimento de software, com apresentação profission
 ├── script.js
 ├── favicon.png
 ├── favicon.ico
+├── favicon.svg
+├── apple-touch-icon.png
 ├── logo-ju.png
 ├── uninassau.png
 ├── alura.png
@@ -70,9 +72,13 @@ Acesse `http://localhost:8000`.
 | 2.0.11 | Correção do posicionamento da barra mobile. |
 | 2.2.0 | Perfil, glassmorphism, logos SVG, marquee sem botão e transparência do caranguejo. |
 
+| 2.2.1 | Marquee com símbolos e nomes das tecnologias. |
+| 2.2.2 | Refinamento do painel de perfil privado. |
+| 2.2.3 | Favicon JU redesenhado em SVG, ICO e PNG, com ícone iOS e cache versionado. |
+
 ## Recursos
 
-Os ícones de tecnologias estão em `tech/`, com licença Devicon incluída. Contatos pessoais diretos foram omitidos nesta distribuição.
+Os ícones de tecnologias estão em `tech/`, com licença Devicon incluída. Contatos pessoais diretos e foto pessoal foram omitidos nesta distribuição destinada ao GitHub; o painel mantém o monograma JU.
 
 ## Autor
 
