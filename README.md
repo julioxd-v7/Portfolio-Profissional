@@ -26,6 +26,8 @@ Portfólio pessoal de desenvolvimento de software, com apresentação profission
 ├── index.html
 ├── style.css
 ├── script.js
+├── favicon.png
+├── favicon.ico
 ├── logo-ju.png
 ├── uninassau.png
 ├── alura.png
@@ -53,6 +55,7 @@ Acesse `http://localhost:8000`.
 | 2.0.0 | Menu lateral, certificados, melhorias de responsividade, matrizes e moldura geométrica. |
 | 2.0.1 | Código formatado e documentação atualizada, incluindo o histórico de versões. |
 | 2.0.2 | Favicon com a identidade visual JU. |
+| 2.0.3 | Favicon dedicado com monograma ampliado e formato ICO. |
 
 ## Autor
 
